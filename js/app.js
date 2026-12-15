@@ -10,17 +10,33 @@ const input = document.querySelector('#task-title');
 const message = document.querySelector('#form-message');
 const list = document.querySelector('#task-list');
 const emptyMessage = document.querySelector('#empty-message');
+const incompleteCount = document.querySelector('#incomplete-count');
+
+function updateIncompleteCount() {
+  const count = manager.getTasks().filter((task) => !task.completed).length;
+  incompleteCount.textContent = `${count} incomplete ${count === 1 ? 'task' : 'tasks'}`;
+}
 
 function renderTasks() {
   const tasks = manager.getTasks();
+  updateIncompleteCount();
   emptyMessage.hidden = tasks.length > 0;
   list.replaceChildren();
 
   for (const task of tasks) {
     const item = document.createElement('li');
+    const label = document.createElement('label');
+    const checkbox = document.createElement('input');
     const title = document.createElement('span');
     const deleteButton = document.createElement('button');
 
+    label.className = 'task-label';
+    checkbox.type = 'checkbox';
+    checkbox.checked = task.completed;
+    checkbox.addEventListener('change', () => {
+      manager.toggleTask(task.id);
+      updateIncompleteCount();
+    });
     title.className = 'task-title';
     title.textContent = task.title;
     deleteButton.type = 'button';
@@ -32,7 +48,8 @@ function renderTasks() {
       renderTasks();
     });
 
-    item.append(title, deleteButton);
+    label.append(checkbox, title);
+    item.append(label, deleteButton);
     list.append(item);
   }
 }

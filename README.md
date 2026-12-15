@@ -12,7 +12,8 @@ and GitHub Pages. Vite is used only as a local development server.
 
 - Add tasks using the button or Enter; blank descriptions are rejected.
 - View tasks in creation order and delete individual tasks.
-- Restore tasks from browser localStorage after a reload.
+- Mark tasks complete or incomplete and see the number of incomplete tasks.
+- Restore tasks and completion status from browser localStorage after a reload.
 - Use the responsive interface with a keyboard or on mobile.
 
 Tasks are stored locally in the current browser and are not synchronized across
@@ -61,6 +62,5 @@ deployment and normally takes the form `https://<username>.github.io/<repository
 
 ## Future roadmap
 
-Task completion is intentionally not implemented; it is a possible future
-enhancement. Filtering and editing may also be considered in later issues.
+Filtering and editing may be considered in later issues.
 See [requirements](docs/requirements.md) for the initial scope.

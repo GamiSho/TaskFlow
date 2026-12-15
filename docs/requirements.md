@@ -10,11 +10,14 @@ AI-assisted development and the Software Factory concept.
 - Add a task with the button or Enter, trim its description, and reject blank input.
 - Display tasks in creation order, or show an empty-state message.
 - Delete a selected task and update the list immediately.
-- Persist additions and deletions as a JSON array under `taskflow.tasks` in
+- Toggle completion with a checkbox, strike through completed tasks, and display
+  the number of incomplete tasks.
+- Persist additions, deletions, and completion status as a JSON array under `taskflow.tasks` in
   localStorage, and restore valid data on reload. Missing or invalid data must
   not crash the application.
 - Each task has an ID generated with `crypto.randomUUID()`, a title, and an
-  ISO 8601 creation timestamp.
+  ISO 8601 creation timestamp. New and previously saved tasks without a
+  completion status are incomplete.
 
 ## Non-functional requirements
 
@@ -28,7 +31,8 @@ AI-assisted development and the Software Factory concept.
 
 ## Acceptance criteria
 
-- Tasks can be added, viewed, and deleted, and persist after reload.
+- Tasks can be added, completed, marked incomplete, and deleted; their state
+  and the incomplete count remain correct after reload.
 - Blank tasks are rejected and an empty list has an appropriate message.
 - The interface works on desktop and mobile.
 - Unit tests pass, CI and GitHub Pages deployment are configured, and the
@@ -36,6 +40,4 @@ AI-assisted development and the Software Factory concept.
 
 ## Explicitly excluded
 
-Task completion (including checkboxes, status, strikethrough, and counters) is
-a future enhancement, not part of the current data model or interface. Filtering,
-editing, authentication, backend APIs, and database integration are also excluded.
+Filtering, editing, authentication, backend APIs, and database integration are excluded.
