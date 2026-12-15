@@ -17,7 +17,9 @@ export function createTaskManager(storage, {
   try {
     const stored = JSON.parse(storage.getItem(STORAGE_KEY) ?? '[]');
     if (Array.isArray(stored)) {
-      tasks = stored.filter(isTask).map(({ id, title, createdAt }) => ({ id, title, createdAt }));
+      tasks = stored.filter(isTask).map(({ id, title, createdAt, completed }) => ({
+        id, title, createdAt, completed: completed === true,
+      }));
     }
   } catch {
     // Unavailable storage or invalid JSON starts with an empty list.
@@ -42,6 +44,7 @@ export function createTaskManager(storage, {
         id: generateId(),
         title: title.trim(),
         createdAt: now().toISOString(),
+        completed: false,
       };
       tasks.push(task);
       save();
@@ -49,6 +52,12 @@ export function createTaskManager(storage, {
     },
     deleteTask(id) {
       tasks = tasks.filter((task) => task.id !== id);
+      save();
+    },
+    toggleTask(id) {
+      const task = tasks.find((item) => item.id === id);
+      if (!task) return;
+      task.completed = !task.completed;
       save();
     },
   };
