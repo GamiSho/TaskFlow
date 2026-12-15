@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1d4ed8">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="./css/style.css">
+    <script type="module" src="./js/app.js"></script>
+  </head>
+  <body>
+    <main class="app">
+      <header class="app-header">
+        <h1>TaskFlow</h1>
+        <p>Simple Task Management</p>
+      </header>
+
+      <section class="card" aria-labelledby="add-heading">
+        <h2 id="add-heading">Add a task</h2>
+        <form id="task-form" novalidate>
+          <label for="task-title">Task description</label>
+          <div class="form-row">
+            <input id="task-title" name="title" type="text" placeholder="What needs to be done?" autocomplete="off" aria-describedby="form-message">
+            <button type="submit">Add Task</button>
+          </div>
+          <p id="form-message" class="form-message" role="status"></p>
+        </form>
+      </section>
+
+      <section class="card" aria-labelledby="tasks-heading">
+        <h2 id="tasks-heading">Your tasks</h2>
+        <p id="empty-message" class="empty-message">No tasks yet. Add a task to get started.</p>
+        <ul id="task-list" class="task-list" aria-label="Tasks"></ul>
+      </section>
+    </main>
+  </body>
+</html>
