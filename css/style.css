@@ -1,0 +1,158 @@
+:root {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #1f2937;
+  background: #f3f4f6;
+  line-height: 1.5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.app {
+  width: min(100% - 2rem, 42rem);
+  margin: 0 auto;
+  padding: 3rem 0;
+}
+
+.app-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+h1, h2, p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0.25rem;
+  color: #1d4ed8;
+  font-size: 2.5rem;
+}
+
+.app-header p {
+  color: #4b5563;
+}
+
+.card {
+  margin-bottom: 1.25rem;
+  padding: 1.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.75rem;
+  background: #fff;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-row {
+  display: flex;
+  gap: 0.75rem;
+}
+
+input, button {
+  font: inherit;
+}
+
+input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #6b7280;
+  border-radius: 0.4rem;
+  color: #1f2937;
+}
+
+button {
+  padding: 0.7rem 1rem;
+  border: 1px solid #1d4ed8;
+  border-radius: 0.4rem;
+  background: #1d4ed8;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1e40af;
+}
+
+:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.form-message {
+  margin: 0;
+  color: #991b1b;
+}
+
+.form-message:not(:empty) {
+  margin-top: 0.5rem;
+}
+
+.empty-message {
+  margin-bottom: 0;
+  color: #4b5563;
+}
+
+.task-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.task-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.task-list li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.task-title {
+  overflow-wrap: anywhere;
+}
+
+.delete-button {
+  flex-shrink: 0;
+  border-color: #b91c1c;
+  background: #fff;
+  color: #991b1b;
+}
+
+.delete-button:hover {
+  background: #fef2f2;
+}
+
+@media (max-width: 30rem) {
+  .app {
+    padding: 2rem 0;
+  }
+
+  .card {
+    padding: 1.25rem;
+  }
+
+  .form-row {
+    flex-direction: column;
+  }
+}
