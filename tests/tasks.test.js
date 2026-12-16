@@ -21,7 +21,7 @@ describe('task management', () => {
   it('adds a valid task with an ID and ISO timestamp', () => {
     const manager = createManager();
     expect(manager.addTask('Example task')).toEqual({
-      id: 'task-1', title: 'Example task', createdAt: '2026-12-15T10:00:00.000Z',
+      id: 'task-1', title: 'Example task', createdAt: '2026-12-15T10:00:00.000Z', completed: false,
     });
     expect(manager.getTasks()).toHaveLength(1);
   });
@@ -69,6 +69,29 @@ describe('task management', () => {
     expect(createManager(storage).getTasks()).toEqual([task]);
   });
 
+  it('toggles completion for only the selected task and persists both states', () => {
+    const storage = createStorage();
+    const manager = createManager(storage);
+    const first = manager.addTask('First');
+    const second = manager.addTask('Second');
+    manager.toggleTask(first.id);
+    expect(manager.getTasks()).toEqual([{ ...first, completed: true }, second]);
+    expect(createManager(storage).getTasks()).toEqual([{ ...first, completed: true }, second]);
+    manager.toggleTask(first.id);
+    expect(createManager(storage).getTasks()).toEqual([first, second]);
+    manager.toggleTask('unknown');
+    expect(manager.getTasks()).toEqual([first, second]);
+  });
+
+  it('restores legacy and invalid completion values as incomplete', () => {
+    const legacy = { id: '1', title: 'Legacy', createdAt: '2026-12-15T10:00:00.000Z' };
+    const invalid = { ...legacy, id: '2', completed: 'true' };
+    const storage = createStorage({ [STORAGE_KEY]: JSON.stringify([legacy, invalid]) });
+    expect(createManager(storage).getTasks()).toEqual([
+      { ...legacy, completed: false }, { ...invalid, completed: false },
+    ]);
+  });
+
   it.each(['{invalid', 'null', '{}', '42'])('handles invalid stored data: %s', (value) => {
     expect(createManager(createStorage({ [STORAGE_KEY]: value })).getTasks()).toEqual([]);
   });
@@ -76,7 +99,7 @@ describe('task management', () => {
   it('ignores malformed task entries and preserves valid entries', () => {
     const valid = { id: '1', title: 'Valid', createdAt: '2026-12-15T10:00:00.000Z' };
     const storage = createStorage({ [STORAGE_KEY]: JSON.stringify([null, {}, valid]) });
-    expect(createManager(storage).getTasks()).toEqual([valid]);
+    expect(createManager(storage).getTasks()).toEqual([{ ...valid, completed: false }]);
   });
 
   it('starts empty when storage has no data', () => {
@@ -91,6 +114,8 @@ describe('task management', () => {
     const manager = createManager(storage);
     const task = manager.addTask('Session only');
     expect(manager.getTasks()).toEqual([task]);
+    manager.toggleTask(task.id);
+    expect(manager.getTasks()).toEqual([{ ...task, completed: true }]);
     manager.deleteTask(task.id);
     expect(manager.getTasks()).toEqual([]);
   });
